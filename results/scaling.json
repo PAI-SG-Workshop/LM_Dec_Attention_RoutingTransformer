@@ -1,0 +1,83 @@
+{
+ "model": "routing",
+ "repo": "(new) lucidrains/routing-transformer",
+ "target_repo": "LM_Dec_Attention_RoutingTransformer",
+ "category": "Attention",
+ "upstream": "lucidrains/routing-transformer (MIT)",
+ "unified": [
+  "k-means routing attention, window 64, causal; padded to a multiple of 64; aux loss not added"
+ ],
+ "torch": "2.5.1+cu124",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "stage": "scaling",
+ "started": "2026-11-30 14:03:07",
+ "smoke": false,
+ "rows": [
+  {
+   "len": 512,
+   "train": {
+    "peak_mb": 492.0,
+    "ms": 13.7,
+    "dtype": "bf16"
+   },
+   "infer": {
+    "peak_mb": 99.5,
+    "ms": 6.4,
+    "dtype": "bf16"
+   }
+  },
+  {
+   "len": 1024,
+   "train": {
+    "peak_mb": 534.5,
+    "ms": 12.9,
+    "dtype": "bf16"
+   },
+   "infer": {
+    "peak_mb": 106.0,
+    "ms": 6.0,
+    "dtype": "bf16"
+   }
+  },
+  {
+   "len": 2048,
+   "train": {
+    "peak_mb": 690.7,
+    "ms": 13.3,
+    "dtype": "bf16"
+   },
+   "infer": {
+    "peak_mb": 119.0,
+    "ms": 6.1,
+    "dtype": "bf16"
+   }
+  },
+  {
+   "len": 4096,
+   "train": {
+    "peak_mb": 1007.4,
+    "ms": 16.6,
+    "dtype": "bf16"
+   },
+   "infer": {
+    "peak_mb": 145.0,
+    "ms": 6.7,
+    "dtype": "bf16"
+   }
+  },
+  {
+   "len": 8192,
+   "train": {
+    "peak_mb": 1640.8,
+    "ms": 24.1,
+    "dtype": "bf16"
+   },
+   "infer": {
+    "peak_mb": 213.2,
+    "ms": 9.3,
+    "dtype": "bf16"
+   }
+  }
+ ],
+ "seconds": 2.1
+}

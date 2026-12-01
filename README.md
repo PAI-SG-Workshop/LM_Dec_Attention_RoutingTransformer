@@ -4,8 +4,8 @@ RoutingTransformer - Attention family, decoder-only byte-level language model, s
 
 ## Status
 
-- Verification level: **Reviewed**
-- Failure class: Experiment Incomplete: not run yet
+- Verification level: **Runnable**
+- Failure class: Architecture Unsuitable: not a causal language model (later tokens change earlier outputs, leak 2.2e-01)
 
 ## Provenance
 
@@ -20,7 +20,11 @@ All models share one protocol: 256-byte vocabulary, dim 512, 6 layers, 8 heads x
 
 ## Results
 
-- No results yet.
+- Parameters: 17.59 M
+- Causality check: FAIL (largest change of earlier outputs 2.2e-01)
+- Overfit check (4 x 256 bytes): 5.809 -> 0.001 nats, pass
+- Peak GPU memory at length 2048 (batch 1): train 691 MB, inference 119 MB
+- Peak GPU memory at length 8192 (batch 1): train 1641 MB, inference 213 MB
 
 ## Tests
 
